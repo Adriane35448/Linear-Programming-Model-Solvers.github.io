@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Corner Principle | Linear Programming Model Solver</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/calc.css" />
+    <link rel="stylesheet" href="../css/corner.css" />
+  </head>
+  <body data-page="corner">
+    <header>
+      <div class="bar">
+        <a class="brand" href="../index.html"><img class="logo" src="../images/uep-logo.png" alt="UEP logo" />Linear Programming <span>Model Solver</span></a>
+        <button id="mb" aria-label="Menu">Menu</button>
+        <nav id="nv">
+          <a href="../index.html">Home</a>
+          <div class="dd">
+            <a href="solver.html" class="dt on">Solver ▾</a>
+            <div class="dm">
+              <a href="graphical.html">Graphical Method</a><a href="lpmodel.html">LP Model</a
+              ><a href="corner.html" class="on">Corner Principle</a
+              ><a href="simplex.html">Simplex Method</a>
+            </div>
+          </div>
+          <a href="reviewer.html">Reviewer</a><a href="developer.html">Developer</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="pg on" id="corner">
+        <h1>Corner Principle</h1>
+        <p>
+          Let f(x, y) = ax + by + c be an objective function subject to linear inequality
+          constraints. The maximum and minimum values of f, if any, are found by (1) graphing the
+          system and locating the vertices, and (2) finding the value of f at each vertex. The
+          largest value is the maximum and the smallest is the minimum.
+        </p>
+        <div id="f-corner"></div>
+        <div id="out-corner"></div>
+      </section>
+    </main>
+    <footer>
+      <p><b>Linear Programming Model Solver</b></p>
+      <p>
+        MS102 – Quantitative Methods · University of Eastern Philippines, Catarman, Northern Samar
+      </p>
+      <p>© 2026 BSIT-2H. All rights reserved.</p>
+    </footer>
+    <script src="../js/common.js"></script>
+    <script src="../js/engine.js"></script>
+    <script src="../js/corner.js"></script>
+  </body>
+</html>

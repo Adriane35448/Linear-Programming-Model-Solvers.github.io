@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Simplex Method | Linear Programming Model Solver</title>
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/calc.css" />
+    <link rel="stylesheet" href="../css/simplex.css" />
+  </head>
+  <body data-page="simplex">
+    <header>
+      <div class="bar">
+        <a class="brand" href="../index.html"><img class="logo" src="../images/uep-logo.png" alt="UEP logo" />Linear Programming <span>Model Solver</span></a>
+        <button id="mb" aria-label="Menu">Menu</button>
+        <nav id="nv">
+          <a href="../index.html">Home</a>
+          <div class="dd">
+            <a href="solver.html" class="dt on">Solver ▾</a>
+            <div class="dm">
+              <a href="graphical.html">Graphical Method</a><a href="lpmodel.html">LP Model</a
+              ><a href="corner.html">Corner Principle</a
+              ><a href="simplex.html" class="on">Simplex Method</a>
+            </div>
+          </div>
+          <a href="reviewer.html">Reviewer</a><a href="developer.html">Developer</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="pg on" id="simplex">
+        <h1>Simplex Method</h1>
+        <p>
+          Convert each “≤” constraint into an equation with a slack variable and put the objective
+          in the z-row (z − 8x − 10y = 0). Repeat: choose the most negative z-row entry (pivot
+          column), divide RHS by the column entries and take the smallest positive ratio (pivot
+          row), then pivot. Stop when the z-row has no negative entries. Any number of variables is
+          allowed.
+        </p>
+        <div id="f-simplex"></div>
+        <div id="out-simplex"></div>
+      </section>
+    </main>
+    <footer>
+      <p><b>Linear Programming Model Solver</b></p>
+      <p>
+        MS102 – Quantitative Methods · University of Eastern Philippines, Catarman, Northern Samar
+      </p>
+      <p>© 2026 BSIT-2H. All rights reserved.</p>
+    </footer>
+    <script src="../js/common.js"></script>
+    <script src="../js/engine.js"></script>
+    <script src="../js/simplex.js"></script>
+  </body>
+</html>

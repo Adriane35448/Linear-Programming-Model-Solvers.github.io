@@ -1,0 +1,420 @@
+/* Shared by every page: colors, layout, header, menu, footer, forms, tables */
+
+:root {
+  --bg: #f3f5f9;
+  --sf: #fff;
+  --tx: #14213d;
+  --mu: #5a6783;
+  --ac: #1d4ed8;
+  --hl: #fde047;
+  --bd: #d5dbe8;
+  --ok: #15803d;
+  --bad: #b91c1c;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1526;
+    --sf: #152038;
+    --tx: #e6ebf7;
+    --mu: #9aa8c7;
+    --ac: #7aa2ff;
+    --hl: #facc15;
+    --bd: #28345a;
+    --ok: #4ade80;
+    --bad: #f87171;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font:
+    16px/1.6 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-image:
+    linear-gradient(var(--bd) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bd) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--sf);
+  z-index: 10;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  line-height: 1.2;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3.4rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.7rem;
+  margin-top: 1.4em;
+}
+
+h3 {
+  font-size: 1.15rem;
+}
+
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--sf);
+  border-bottom: 2px solid var(--tx);
+}
+
+.bar {
+  max-width: 1040px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  gap: 12px;
+}
+
+.brand {
+  font:
+    700 1.05rem Georgia,
+    serif;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.brand span {
+  background: var(--hl);
+  color: #14213d;
+  padding: 0 0.3em;
+}
+
+nav {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  color: var(--tx);
+  text-decoration: none;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+nav a:hover {
+  background: var(--bg);
+}
+
+nav a.on {
+  background: var(--tx);
+  color: var(--sf);
+}
+
+#mb {
+  display: none;
+  background: none;
+  border: 1px solid var(--tx);
+  color: var(--tx);
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 1100px) {
+  #mb {
+    display: block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--sf);
+    flex-direction: column;
+    padding: 0.5rem 1rem;
+    border-bottom: 2px solid var(--tx);
+  }
+  nav.open {
+    display: flex;
+  }
+}
+
+main {
+  max-width: 1040px;
+  margin: auto;
+  padding: 1.5rem 1rem 3rem;
+  min-height: 70vh;
+}
+
+.pg {
+  display: none;
+}
+
+.pg.on {
+  display: block;
+}
+
+.card {
+  background: var(--sf);
+  border: 1.5px solid var(--tx);
+  border-radius: 6px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.btn {
+  display: inline-block;
+  background: var(--tx);
+  color: var(--sf);
+  border: 0;
+  border-radius: 4px;
+  padding: 0.6rem 1.1rem;
+  font: 600 0.95rem system-ui;
+  cursor: pointer;
+  text-decoration: none;
+  margin: 0.2rem 0.3rem 0.2rem 0;
+}
+
+.btn.alt {
+  background: var(--hl);
+  color: #14213d;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: var(--tx);
+  border: 1.5px solid var(--tx);
+}
+
+a {
+  color: var(--ac);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 2px;
+}
+
+label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: block;
+  margin: 10px 0 4px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--tx);
+  background: var(--bg);
+  border: 1.5px solid var(--bd);
+  border-radius: 4px;
+  padding: 0.5rem 0.6rem;
+}
+
+textarea {
+  min-height: 110px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.mut {
+  color: var(--mu);
+}
+
+.sc {
+  overflow-x: auto;
+  margin: 0.6rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  border: 1px solid var(--bd);
+  padding: 0.35rem 0.6rem;
+  text-align: right;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  background: var(--bg);
+}
+
+td.hl,
+tr.hl td {
+  background: var(--hl);
+  color: #14213d;
+  font-weight: 700;
+}
+
+.res {
+  border-left: 6px solid var(--ok);
+  background: var(--sf);
+  padding: 0.8rem 1rem;
+  margin: 0.8rem 0;
+}
+
+.res.err,
+.err {
+  color: var(--bad);
+  border-color: var(--bad);
+}
+
+.res.err {
+  color: var(--tx);
+}
+
+.err {
+  font-weight: 600;
+}
+
+ol li {
+  margin: 0.4rem 0;
+}
+
+.tag {
+  display: inline-block;
+  background: var(--hl);
+  color: #14213d;
+  border: 1.5px solid var(--tx);
+  border-radius: 4px;
+  padding: 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+footer {
+  text-align: center;
+  color: var(--mu);
+  font-size: 0.85rem;
+  padding: 1.2rem;
+  border-top: 2px solid var(--tx);
+  background: var(--sf);
+}
+
+footer b {
+  color: var(--tx);
+}
+
+.dd {
+  position: relative;
+}
+
+.dm {
+  display: none;
+  position: absolute;
+  left: 0;
+  top: 100%;
+  min-width: 210px;
+  background: var(--sf);
+  border: 2px solid var(--tx);
+  border-radius: 6px;
+  padding: 0.3rem;
+  flex-direction: column;
+  z-index: 20;
+}
+
+.dd:hover .dm,
+.dd:focus-within .dm {
+  display: flex;
+}
+
+.dm a {
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .dm {
+    display: flex;
+    position: static;
+    border: 0;
+    padding: 0 0 0 1rem;
+    min-width: 0;
+  }
+}
+
+/* UEP logo: faded watermark behind every page + small logo in the header */
+body::after {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: min(380px, 70vw);
+  aspect-ratio: 100 / 92;
+  transform: translate(-50%, -50%);
+  background: url("../images/uep-logo.png") center / contain no-repeat;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body::after {
+    opacity: 0.2;
+    filter: brightness(1.8);
+  }
+}
+
+.logo {
+  height: 30px;
+  width: auto;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+}

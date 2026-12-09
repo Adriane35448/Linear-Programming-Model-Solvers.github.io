@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Home | Linear Programming Model Solver</title>
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/home.css" />
+  </head>
+  <body data-page="home">
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html"><img class="logo" src="images/uep-logo.png" alt="UEP logo" />Linear Programming <span>Model Solver</span></a>
+        <button id="mb" aria-label="Menu">Menu</button>
+        <nav id="nv">
+          <a href="index.html" class="on">Home</a>
+          <div class="dd">
+            <a href="pages/solver.html" class="dt">Solver ▾</a>
+            <div class="dm">
+              <a href="pages/graphical.html">Graphical Method</a
+              ><a href="pages/lpmodel.html">LP Model</a
+              ><a href="pages/corner.html">Corner Principle</a
+              ><a href="pages/simplex.html">Simplex Method</a>
+            </div>
+          </div>
+          <a href="pages/reviewer.html">Reviewer</a><a href="pages/developer.html">Developer</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="pg on" id="home">
+        <div class="hero">
+          <div>
+            <h1>Find the best answer within your limits.</h1>
+            <p>
+              Enter an objective function and its constraints. The solver shows the LP model, the
+              graph, the corner points and the simplex tableaus, with every step explained and a
+              conclusion for each answer. Built for MS102 Quantitative Methods.
+            </p>
+            <a class="btn" href="pages/solver.html">Open the Solver</a
+            ><a class="btn ghost" href="pages/reviewer.html">Get Reviewers</a>
+          </div>
+          <svg
+            viewBox="0 0 320 260"
+            role="img"
+            aria-label="Feasible region with corner points and the optimal point highlighted"
+          >
+            <rect
+              width="320"
+              height="260"
+              fill="var(--sf)"
+              stroke="var(--tx)"
+              stroke-width="2"
+              rx="6"
+            />
+            <path d="M40 220H300M40 220V20" stroke="var(--tx)" stroke-width="2" fill="none" />
+            <polygon
+              points="40,220 40,60 190,190 245,220"
+              fill="var(--ac)"
+              fill-opacity=".22"
+              stroke="var(--ac)"
+              stroke-width="2.5"
+            />
+            <line x1="95" y1="28" x2="300" y2="130" stroke="var(--tx)" stroke-dasharray="6 5" />
+            <g fill="var(--tx)">
+              <circle cx="40" cy="220" r="4" />
+              <circle cx="40" cy="60" r="4" />
+              <circle cx="245" cy="220" r="4" />
+            </g>
+            <circle cx="190" cy="190" r="9" fill="var(--hl)" stroke="var(--tx)" stroke-width="2" />
+            <g font-family="system-ui" font-size="12" fill="var(--tx)">
+              <text x="200" y="176">optimal corner</text>
+              <text x="48" y="54">(0, 24)</text>
+              <text x="205" y="240">(25, 0)</text>
+              <text x="106" y="50" font-size="11">objective line</text>
+            </g>
+          </svg>
+        </div>
+        <h2>What can you do here?</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Solver</h3>
+            <p class="mut">
+              All methods in one place: model, graph, corner points and simplex, with a final
+              conclusion.
+            </p>
+            <a href="pages/solver.html">Open the solver</a>
+          </div>
+          <div class="card">
+            <h3>Graphical Method</h3>
+            <p class="mut">
+              Graph linear inequalities in two variables: intercepts, test point and shading.
+            </p>
+            <a href="pages/graphical.html">Graph inequalities</a>
+          </div>
+          <div class="card">
+            <h3>LP Model</h3>
+            <p class="mut">
+              Turn a word problem into decision variables, an objective function and constraints.
+            </p>
+            <a href="pages/lpmodel.html">Formulate a model</a>
+          </div>
+          <div class="card">
+            <h3>Corner Principle</h3>
+            <p class="mut">Locate the vertices of the feasible region and test each one.</p>
+            <a href="pages/corner.html">Use the corner principle</a>
+          </div>
+          <div class="card">
+            <h3>Simplex Method</h3>
+            <p class="mut">Every tableau, pivot, entering and leaving variable, step by step.</p>
+            <a href="pages/simplex.html">Open simplex</a>
+          </div>
+          <div class="card">
+            <h3>Reviewer</h3>
+            <p class="mut">Download Modules 1–5 and watch matching YouTube tutorials.</p>
+            <a href="pages/reviewer.html">Start studying</a>
+          </div>
+        </div>
+        <h2>About this website</h2>
+        <p>
+          Linear programming helps decide the best way to use limited resources such as money, time
+          and materials to maximize profit. This site follows the MS102 modules:
+          each page teaches one method, and the Solver page puts them all together.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <p><b>Linear Programming Model Solver</b></p>
+      <p>
+        MS102 – Quantitative Methods · University of Eastern Philippines, Catarman, Northern Samar
+      </p>
+      <p>© 2026 BSIT-2H. All rights reserved.</p>
+    </footer>
+    <script src="js/common.js"></script>
+    <script src="js/home.js"></script>
+  </body>
+</html>

@@ -1,0 +1,166 @@
+/* Shared by the calculator pages: step-by-step solution, graph and conclusion styles */
+
+canvas {
+  width: 100%;
+  max-width: 680px;
+  display: block;
+  background: var(--sf);
+  border: 1.5px solid var(--tx);
+  border-radius: 6px;
+  margin-top: 0.8rem;
+}
+
+.step {
+  border-left: 4px solid var(--ac);
+  padding: 0.1rem 0 0.1rem 0.9rem;
+  margin: 0.9rem 0;
+}
+
+.step h4 {
+  margin: 0 0 0.3rem;
+  font:
+    700 1.05rem Georgia,
+    serif;
+}
+
+.step p {
+  margin: 0.4rem 0;
+}
+
+.eq {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  margin: 0.3rem 0;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 0.92rem;
+}
+
+.con {
+  border: 2px solid var(--ok);
+  background: var(--sf);
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  margin: 0.8rem 0;
+}
+
+.con b:first-child {
+  color: var(--ok);
+}
+
+.sec {
+  margin-top: 2.2rem;
+  border-top: 2px solid var(--tx);
+  padding-top: 0.6rem;
+}
+
+.leg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.leg b {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+
+/* Simplex tableau highlights: pivot column, pivot row, pivot element */
+:root {
+  --pcb: #bfdbfe;
+  --prb: #bbf7d0;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --pcb: #1e3a8a;
+    --prb: #14532d;
+  }
+}
+
+td.pc,
+th.pc {
+  background: var(--pcb);
+  color: var(--tx);
+  font-weight: 700;
+}
+
+td.pr,
+th.pr {
+  background: var(--prb);
+  color: var(--tx);
+  font-weight: 700;
+}
+
+.key {
+  font-size: 0.85rem;
+  margin: 0.2rem 0 0.6rem;
+}
+
+.key .k {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1px solid var(--tx);
+  vertical-align: middle;
+  margin: 0 0.25rem 0 0.8rem;
+}
+
+.key .k:first-child {
+  margin-left: 0;
+}
+
+.key .k.pc {
+  background: var(--pcb);
+}
+
+.key .k.pr {
+  background: var(--prb);
+}
+
+.key .k.hl {
+  background: var(--hl);
+}
+
+td.pr,
+td.pc {
+  white-space: nowrap;
+}
+
+.defs {
+  margin: 0.3rem 0;
+  padding-left: 1.2rem;
+}
+
+.defs li {
+  margin: 0.25rem 0;
+}
+
+.pl {
+  margin-left: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+.pe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.6rem;
+}
+
+.pb {
+  min-width: 0;
+}
+
+.pb p {
+  margin: 0.2rem 0;
+}
